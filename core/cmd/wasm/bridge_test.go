@@ -221,10 +221,10 @@ func TestRealFixturesEndToEndThroughWASMBridge(t *testing.T) {
 		}
 
 		// 3. analyzeKVCache & compileContext (O0..O3)
-		for _, backend := range []string{"anthropic", "openai", "gemini", "vllm"} {
+		for _, backend := range []string{"anthropic", "openai", "gemini", "deepseek", "vllm"} {
 			envKV := decodeEnvelope(t, b.AnalyzeKVCache(capID, defBranch, backend))
 			kvData := envKV["data"].(map[string]any)
-			if backend == "anthropic" {
+			if backend == "anthropic" || backend == "deepseek" {
 				t.Logf("[%s][%s] KV: steps=%v tokens=%v hitRate=%.3f wasted=$%.5f busts=%d causes=%v",
 					spec.Filename, backend, kvData["totalSteps"], kvData["totalInputTokens"],
 					kvData["hitRate"], kvData["wastedUSD"], len(kvData["bustEvents"].([]any)), kvData["bustCountByCause"])
@@ -233,7 +233,7 @@ func TestRealFixturesEndToEndThroughWASMBridge(t *testing.T) {
 			for _, opt := range []string{"O0", "O1", "O2", "O3"} {
 				envCC := decodeEnvelope(t, b.CompileContext(capID, defBranch, opt, backend))
 				cc := envCC["data"].(map[string]any)
-				if backend == "anthropic" {
+				if backend == "anthropic" || backend == "deepseek" {
 					t.Logf("[%s][%s][%s] CC: tokens %v->%v (-%.1f%%) hitRate %.3f->%.3f cost $%.5f->$%.5f (-%.1f%%) ttft=%.2fx diffs=%d irNodes=%d pages=%d",
 						spec.Filename, backend, opt,
 						cc["beforeTokens"], cc["afterTokens"], cc["reductionPct"],

@@ -1,7 +1,7 @@
 // ChronoDAG Studio 前端核心强类型契约定义
 // 与 Go 内核 pkg/schema 及 kv-compiler #7 导出的 7 大 WASM 接口 100% 精确对齐
 
-export type BackendPolicy = 'anthropic' | 'openai' | 'gemini' | 'vllm';
+export type BackendPolicy = 'anthropic' | 'openai' | 'gemini' | 'deepseek' | 'vllm';
 
 export type OptLevel = 'O0' | 'O1' | 'O2' | 'O3';
 

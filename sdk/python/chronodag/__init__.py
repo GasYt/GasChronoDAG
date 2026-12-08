@@ -1,9 +1,11 @@
 """ChronoDAG Python SDK — Zero-dependency instrumentation, proxy control & ContextCC bridge."""
 
 from .adapters import (
+    DeepSeekAdapter,
     MCPJsonRpcAdapter,
     StdlibLLMClient,
     anthropic_client_kwargs,
+    deepseek_client_kwargs,
     gemini_client_kwargs,
     openai_client_kwargs,
 )
@@ -34,6 +36,7 @@ from .models import (
     NODE_KIND_TOOL_CALL,
     NODE_KIND_TOOL_RESULT,
     PROVIDER_ANTHROPIC,
+    PROVIDER_DEEPSEEK,
     PROVIDER_GEMINI,
     PROVIDER_OPENAI,
     PROVIDER_VLLM,
@@ -49,15 +52,17 @@ from .models import (
     ToolCall,
     ToolDef,
 )
+from .plugin import ChronoDAGPlugin
 from .session import ChronoSession
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
     "ChronoSession",
     "ChronoCLI",
     "ChronoCLIError",
+    "ChronoDAGPlugin",
     "find_chronodag_binary",
     "trace",
     "TraceEvent",
@@ -68,6 +73,8 @@ __all__ = [
     "openai_client_kwargs",
     "anthropic_client_kwargs",
     "gemini_client_kwargs",
+    "deepseek_client_kwargs",
+    "DeepSeekAdapter",
     "StdlibLLMClient",
     "MCPJsonRpcAdapter",
     "MAGIC_V1",
@@ -100,6 +107,7 @@ __all__ = [
     "PROVIDER_ANTHROPIC",
     "PROVIDER_OPENAI",
     "PROVIDER_GEMINI",
+    "PROVIDER_DEEPSEEK",
     "PROVIDER_VLLM",
     "MUTATION_PROMPT_EDIT",
     "MUTATION_TOOL_OVERRIDE",

@@ -210,3 +210,106 @@ func TestServeRecordWithWorkspaceNoDeadlockAndReplay(t *testing.T) {
 
 	_ = fmt.Sprintf("verified %d blobs", len(capObj.Blobs))
 }
+
+func TestCLIInstallUninstallAndPrint(t *testing.T) {
+	tmp := t.TempDir()
+	fakeBin := filepath.Join(tmp, "chronodag.exe")
+
+	// 1. install all --dry-run --json
+	var out, errBuf bytes.Buffer
+	if err := runCLI([]string{"install", "all", "--dry-run", "--binary", fakeBin, "--config-dir", filepath.Join(tmp, "dry"), "--json"}, &out, &errBuf); err != nil {
+		t.Fatalf("install all --dry-run failed: %v", err)
+	}
+	if !strings.Contains(out.String(), `"dryRun": true`) || !strings.Contains(out.String(), `"antigravity"`) {
+		t.Fatalf("unexpected dry-run json output: %s", out.String())
+	}
+
+	// 2. install codex --print
+	out.Reset()
+	if err := runCLI([]string{"install", "codex", "--print", "--binary", fakeBin}, &out, &errBuf); err != nil {
+		t.Fatalf("install codex --print failed: %v", err)
+	}
+	if !strings.Contains(out.String(), "[mcp_servers.chronodag]") {
+		t.Fatalf("expected codex TOML snippet, got: %s", out.String())
+	}
+
+	// 3. install all -> uninstall all
+	cfgRoot := filepath.Join(tmp, "installed")
+	out.Reset()
+	if err := runCLI([]string{"install", "all", "--binary", fakeBin, "--config-dir", cfgRoot}, &out, &errBuf); err != nil {
+		t.Fatalf("install all failed: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(cfgRoot, "antigravity", "mcp_config.json")); err != nil {
+		t.Fatalf("expected antigravity mcp_config.json to exist: %v", err)
+	}
+
+	out.Reset()
+	if err := runCLI([]string{"uninstall", "all", "--config-dir", cfgRoot}, &out, &errBuf); err != nil {
+		t.Fatalf("uninstall all failed: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(cfgRoot, "antigravity", "mcp_config.json")); !os.IsNotExist(err) {
+		t.Fatalf("expected antigravity mcp_config.json removed after uninstall")
+	}
+}
+
+func TestCLIMCPServeStdioProtocol(t *testing.T) {
+	input := strings.Join([]string{
+		`{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","clientInfo":{"name":"cli-test","version":"1.0"}}}`,
+		`{"jsonrpc":"2.0","method":"notifications/initialized"}`,
+		`{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}`,
+	}, "\n") + "\n"
+
+	var stdout, stderr bytes.Buffer
+	if err := runCLIWithIO([]string{"mcp-serve"}, strings.NewReader(input), &stdout, &stderr); err != nil {
+		t.Fatalf("mcp-serve failed: %v (stderr=%s)", err, stderr.String())
+	}
+
+	lines := strings.Split(strings.TrimSpace(stdout.String()), "\n")
+	if len(lines) != 2 {
+		t.Fatalf("expected strictly 2 JSON-RPC response lines on stdout (no log pollution), got %d:\n%s", len(lines), stdout.String())
+	}
+	for i, line := range lines {
+		var msg map[string]any
+		if err := json.Unmarshal([]byte(line), &msg); err != nil {
+			t.Fatalf("stdout line %d is not valid JSON-RPC: %v\nline=%s", i+1, err, line)
+		}
+	}
+	if !strings.Contains(lines[1], "chronodag_xray") || !strings.Contains(lines[1], "chronodag_bisect") || !strings.Contains(lines[1], "chronodag_demo") {
+		t.Fatalf("tools/list response missing expected tools: %s", lines[1])
+	}
+}
+
+func TestWrapHostResolutionAndEnvInjection(t *testing.T) {
+	cases := []struct {
+		host     string
+		cmd      []string
+		wantHost string
+		wantUp   string
+	}{
+		{"deepseek", []string{"python", "agent.py"}, "deepseek", "https://api.deepseek.com"},
+		{"claude", []string{"claude"}, "claude", "https://api.anthropic.com"},
+		{"codex", []string{"codex"}, "codex", "https://api.openai.com"},
+		{"gemini", []string{"gemini"}, "gemini", "https://generativelanguage.googleapis.com"},
+		{"openai", []string{"node", "bot.mjs"}, "openai", "https://api.openai.com"},
+		{"auto", []string{"claude", "--print"}, "claude", "https://api.anthropic.com"},
+		{"auto", []string{"python", "deepseek_agent.py"}, "deepseek", "https://api.deepseek.com"},
+	}
+
+	for _, tc := range cases {
+		h, up, err := resolveWrapHostAndUpstream(tc.host, "", tc.cmd)
+		if err != nil {
+			t.Fatalf("resolveWrapHostAndUpstream(%q): %v", tc.host, err)
+		}
+		if h != tc.wantHost || up != tc.wantUp {
+			t.Fatalf("host=%q got (%q, %q), want (%q, %q)", tc.host, h, up, tc.wantHost, tc.wantUp)
+		}
+	}
+
+	env := strings.Join(buildWrapProxyEnv("http://127.0.0.1:9999", "deepseek", "https://api.deepseek.com"), "\n")
+	for _, wantKey := range []string{"OPENAI_BASE_URL=", "ANTHROPIC_BASE_URL=", "DEEPSEEK_BASE_URL=", "GEMINI_API_BASE_URL=", "CHRONODAG_PROXY_URL="} {
+		if !strings.Contains(env, wantKey) {
+			t.Fatalf("wrap env missing %s:\n%s", wantKey, env)
+		}
+	}
+}
+

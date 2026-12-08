@@ -1,0 +1,21 @@
+{
+  "name": "chronodag",
+  "displayName": "ChronoDAG",
+  "version": "0.2.0",
+  "description": "Deterministic time-travel debugger, counterfactual multiverse engine, KV-Cache X-Ray (Anthropic/OpenAI/Gemini/DeepSeek/vLLM), ContextCC compiler, and O(log N) Causal Bisect for AI agents.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit KV-Cache prefix busts on auth-jwt-regression.atrace across Anthropic and DeepSeek",
+    "Compile infinite-test-loop.atrace with ContextCC -O3 and report token and cost savings",
+    "Run Causal Bisect on auth-jwt-regression.atrace to isolate the root-cause step and poison block"
+  ],
+  "author": {
+    "name": "The ChronoDAG Authors",
+    "url": "https://github.com/gaoyitao403-hub/GasChronoDAG"
+  },
+  "homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaoyitao403-hub/GasChronoDAG.git"
+  }
+}

@@ -27,6 +27,7 @@ NODE_KIND_ASSERTION = "assertion"
 PROVIDER_ANTHROPIC = "anthropic"
 PROVIDER_OPENAI = "openai"
 PROVIDER_GEMINI = "gemini"
+PROVIDER_DEEPSEEK = "deepseek"
 PROVIDER_VLLM = "vllm"
 
 MUTATION_PROMPT_EDIT = "prompt_edit"

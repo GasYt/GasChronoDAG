@@ -33,6 +33,7 @@ const (
 	ProviderOpenAI    = "openai"
 	ProviderGemini    = "gemini"
 	ProviderVLLM      = "vllm"
+	ProviderDeepSeek  = "deepseek"
 )
 
 // 反事实分叉变异类型常量（MutationSpec.Kind）。

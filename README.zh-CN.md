@@ -7,14 +7,16 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/gaoyitao403-hub/GasChronoDAG/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/gaoyitao403-hub/GasChronoDAG/actions/workflows/ci.yml)
 [![Live Studio](https://img.shields.io/badge/在线_Studio-零后端_WASM-22D3EE?style=flat-square&logo=webassembly&logoColor=white)](https://gaoyitao403-hub.github.io/GasChronoDAG/)
 [![Go Engine](https://img.shields.io/badge/Go-1.26_纯标准库内核-00ADD8?style=flat-square&logo=go&logoColor=white)](./core/go.mod)
+[![JS/TS SDK](https://img.shields.io/badge/JS%2FTS_SDK-%40chronodag%2Fsdk-F59E0B?style=flat-square&logo=typescript&logoColor=white)](./sdk/js/package.json)
 [![Python SDK](https://img.shields.io/badge/Python_SDK-零外部强制依赖-34D399?style=flat-square&logo=python&logoColor=white)](./sdk/python/pyproject.toml)
-[![License](https://img.shields.io/badge/License-Apache_2.0-F59E0B?style=flat-square)](./LICENSE)
+[![MCP](https://img.shields.io/badge/MCP_Server-8_大原生工具-A855F7?style=flat-square)](./docs/INTEGRATIONS.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-64748B?style=flat-square)](./LICENSE)
 
 [English](./README.md) | **简体中文**
 
 ### **面向自治 AI 与 MCP Agent 的「Git + Perfetto + Godbolt 编译器浏览器」**
 
-*将多轮大模型推理、MCP 工具调用与工作区 Merkle CoW 快照封装进自校验 `.atrace` 时空胶囊；支持 **零 Token 离线确定性回放** 与 **平行宇宙反事实分叉**；内建覆盖 `anthropic` / `openai` / `gemini` / `vllm` 的字节级 **KV-Cache X-Ray**、`ContextCC (-O0..-O3)` 上下文优化编译器，以及 $O(\log_2 N)$ 两阶段 **Causal Bisect + `ddmin`** 根因定位引擎。*
+*将多轮大模型推理、MCP 工具调用与工作区 Merkle CoW 快照封装进自校验 `.atrace` 时空胶囊；支持 **零 Token 离线确定性回放** 与 **平行宇宙反事实分叉**；内建覆盖 `anthropic` / `openai` / `gemini` / `deepseek` / `vllm` 五大策略的字节级 **KV-Cache X-Ray**、`ContextCC (-O0..-O3)` 上下文优化编译器、$O(\log_2 N)$ 两阶段 **Causal Bisect + `ddmin`**，并提供一键直装 **Antigravity / Claude Code / Codex / DeepSeek / Cursor / Windsurf / Cline / Hermes** 与零依赖 JS/TS & Python SDK。*
 
 </div>
 
@@ -70,6 +72,35 @@ flowchart LR
     Atrace --> Bisect
     Atrace ==>|"纯本地拖拽零上传"| Studio
 ```
+
+---
+
+## Deploy Anywhere：全宿主通用插件与多语言 SDK 矩阵
+
+ChronoDAG v0.2.0 内置 **8 工具原生 MCP stdio 服务器（`chronodag mcp-serve`）**、**跨宿主幂等自动安装器（`chronodag install <host>`）**、开箱即用插件包（[`plugins/`](./plugins/)），以及零外部依赖的 **JS/TS (`@chronodag/sdk`)** 与 **Python (`chronodag`)** SDK。
+
+```bash
+# 一行命令接入任意 AI Agent 宿主（写前自动生成 .bak 备份，支持 uninstall 干净回滚）
+chronodag install antigravity     # Google Antigravity 完整插件包（chronodag_mcp + Skill + Rules + Logo）
+chronodag install claude-code     # Claude Code MCP 幂等合并 + `chronodag wrap -host claude`
+chronodag install codex           # OpenAI Codex CLI（~/.codex/config.toml [mcp_servers.chronodag]）
+chronodag install cursor          # Cursor / Windsurf / Cline / Claude Desktop JSON 合并
+chronodag install deepseek        # DeepSeek 64-tok 90% 折扣缓存透明代理与环境变量
+chronodag install all --dry-run   # 零写入预览全部 10 大宿主部署方案
+```
+
+| 宿主 / 生态 | 安装或接入命令 | 原生能力 |
+| :--- | :--- | :--- |
+| **Google Antigravity** | `chronodag install antigravity` | 规范 6 文件插件包（`plugins/antigravity/`，`chronodag_mcp` 8 工具 + Skill + Rules） |
+| **Claude Code / Desktop** | `chronodag install claude-code` / `claude-desktop` | 幂等 MCP JSON 合并 + `chronodag wrap -host claude` |
+| **OpenAI Codex CLI** | `chronodag install codex` | 保留注释 TOML 合并 `[mcp_servers.chronodag]` + `chronodag wrap -host codex` |
+| **DeepSeek (`chat`/`reasoner`)** | `chronodag wrap -host deepseek -- <cmd>` | `DEEPSEEK_BASE_URL` 透明代理 + 64-tok 90% 折扣策略（`-O1` 命中率 `3.2% -> 86.7%`，省费 `77.2%`） |
+| **Cursor / Windsurf / Cline / Hermes** | `chronodag install cursor\|windsurf\|cline\|hermes` | 通用 MCP JSON / TOML / Proxy 模板（`plugins/universal-mcp/`） |
+| **Universal JS/TS SDK** | [`sdk/js/`](./sdk/js/)（`@chronodag/sdk`，0 依赖） | `ChronoDAGClient`、`createFetchInterceptor()`、`ChronoDAGProxySession`、`ChronoDAGMCPClient`、`ChronoDAGWasm` |
+| **Python SDK** | [`sdk/python/`](./sdk/python/)（`chronodag`，0 依赖） | `ChronoSession`、`@trace`、`DeepSeekAdapter`、`ChronoDAGPlugin`（`install` / `mcp_call`） |
+| **在线 WASM Studio** | [`gaoyitao403-hub.github.io/GasChronoDAG`](https://gaoyitao403-hub.github.io/GasChronoDAG/) | 纯本地 `chronodag.wasm` + 顶部 `Plug & Deploy` 一键部署弹窗 |
+
+完整多宿主配置路径、8 大 MCP 工具 Schema 与多语言调用范例请参阅 [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md)。
 
 ---
 
@@ -211,6 +242,7 @@ print(replay_sess.compile(opt_level="O2", backend="anthropic"))
 
 ## 深度技术文档与源码宝典
 
+- **全宿主插件、MCP 与多语言 SDK 集成指南**：[`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md)
 - **`.atrace` v1 协议规范（RFC 级）**：[`docs/SPEC_ATRACE.md`](./docs/SPEC_ATRACE.md)
 - **系统架构白皮书（数据结构与复杂度证明）**：[`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md)
 - **科学基准测试报告（实测数据）**：[`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md)

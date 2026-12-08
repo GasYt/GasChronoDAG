@@ -7,6 +7,7 @@ import {
   Database,
   GitBranch,
   Layers,
+  Plug,
   Sparkles,
   Upload,
   Zap,
@@ -38,6 +39,7 @@ interface TopCommandBarProps {
   wasmLatencyMs: number;
   wasmSizeKB: number;
   isLoading: boolean;
+  onOpenPluginModal: () => void;
 }
 
 const BACKENDS: Array<{
@@ -48,6 +50,7 @@ const BACKENDS: Array<{
   { id: 'anthropic', label: 'Anthropic', badge: 'BP-4 Block' },
   { id: 'openai', label: 'OpenAI', badge: '1024+ Auto' },
   { id: 'gemini', label: 'Gemini', badge: 'Implicit/TTL' },
+  { id: 'deepseek', label: 'DeepSeek', badge: '64-Tok 90%' },
   { id: 'vllm', label: 'vLLM', badge: '16-Tok Radix' },
 ];
 
@@ -78,6 +81,7 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
   wasmLatencyMs,
   wasmSizeKB,
   isLoading,
+  onOpenPluginModal,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -183,6 +187,16 @@ export const TopCommandBar: React.FC<TopCommandBarProps> = ({
           >
             <Upload className="h-3.5 w-3.5 text-signal-cyan" />
             <span>Load .atrace</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenPluginModal}
+            title="One-click plugin installer & MCP config for Antigravity, Codex, Claude Code, DeepSeek, Cursor, Windsurf, Hermes & SDKs"
+            className="flex items-center gap-1.5 rounded-lg border border-emerald-400/60 bg-emerald-500/20 px-3 py-1.5 font-mono text-xs font-bold text-signal-emerald shadow-glow-emerald transition hover:bg-emerald-500/30"
+          >
+            <Plug className="h-3.5 w-3.5" />
+            <span>Plug &amp; Deploy</span>
           </button>
         </div>
 

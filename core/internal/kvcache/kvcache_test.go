@@ -101,6 +101,53 @@ func TestAllFourPoliciesHealthyPrefixHits(t *testing.T) {
 	}
 }
 
+func TestDeepSeekPolicyAlignmentAndDiscount(t *testing.T) {
+	pol := GetPolicy(schema.ProviderDeepSeek)
+	if pol.Name != "deepseek" || pol.BlockSizeTokens != 64 || pol.MinPrefixTokens != 64 || pol.MaxCachedBlocks != 4096 {
+		t.Fatalf("unexpected deepseek policy parameters: %+v", pol)
+	}
+	if pol.InputUSDPer1M != 0.28 || pol.CacheReadUSDPer1M != 0.028 || pol.CacheWriteUSDPer1M != 0.28 ||
+		pol.PrefillTokensPerMs != 24.0 || pol.BaseLatencyMs != 36.0 {
+		t.Fatalf("unexpected deepseek pricing/latency parameters: %+v", pol)
+	}
+	if len(AllPolicies()) != 5 {
+		t.Fatalf("expected 5 policies in AllPolicies(), got %d", len(AllPolicies()))
+	}
+
+	// 验证中等长度前缀（约 250 tokens，远小于 1024）在 DeepSeek 64-tok 策略下即可命中并获得 90% 读折扣
+	medSys := makeLargeStaticText(8)
+	steps := []SnapshotStep{
+		{
+			NodeID: "ds-1", Step: 1,
+			Snapshot: &schema.LLMSnapshot{
+				Provider:     schema.ProviderDeepSeek,
+				Model:        "deepseek-chat",
+				SystemPrompt: medSys,
+				Messages:     []schema.Message{{Role: "user", Content: "Analyze query plan"}},
+			},
+		},
+		{
+			NodeID: "ds-2", Step: 2,
+			Snapshot: &schema.LLMSnapshot{
+				Provider:     schema.ProviderDeepSeek,
+				Model:        "deepseek-chat",
+				SystemPrompt: medSys,
+				Messages: []schema.Message{
+					{Role: "user", Content: "Analyze query plan"},
+					{Role: "assistant", Content: "Checking index scan cost"},
+				},
+			},
+		},
+	}
+	rep := AnalyzeSteps("cap-ds", "main", steps, schema.ProviderDeepSeek)
+	if rep.Steps[1].HitTokens < 64 || rep.Steps[1].HitTokens%64 != 0 {
+		t.Fatalf("expected 64-token aligned hit on DeepSeek medium prompt, got hitTokens=%d", rep.Steps[1].HitTokens)
+	}
+	if rep.Steps[1].ActualCostUSD >= pol.ComputeStepCost(rep.Steps[1].TotalTokens, 0) {
+		t.Fatalf("expected 90%% cache read discount to lower DeepSeek cost")
+	}
+}
+
 func TestBustRootCausesDetection(t *testing.T) {
 	baseBody := makeLargeStaticText(42)
 	toolA := schema.ToolDef{Name: "alpha_search", Description: "Search codebase", Schema: map[string]any{"type": "object"}}

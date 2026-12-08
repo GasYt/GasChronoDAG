@@ -7,14 +7,16 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/gaoyitao403-hub/GasChronoDAG/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/gaoyitao403-hub/GasChronoDAG/actions/workflows/ci.yml)
 [![Live Studio](https://img.shields.io/badge/Live_Studio-Zero--Backend_WASM-22D3EE?style=flat-square&logo=webassembly&logoColor=white)](https://gaoyitao403-hub.github.io/GasChronoDAG/)
 [![Go Engine](https://img.shields.io/badge/Go-1.26_Pure_Stdlib-00ADD8?style=flat-square&logo=go&logoColor=white)](./core/go.mod)
+[![JS/TS SDK](https://img.shields.io/badge/JS%2FTS_SDK-%40chronodag%2Fsdk-F59E0B?style=flat-square&logo=typescript&logoColor=white)](./sdk/js/package.json)
 [![Python SDK](https://img.shields.io/badge/Python_SDK-Zero_Dependencies-34D399?style=flat-square&logo=python&logoColor=white)](./sdk/python/pyproject.toml)
-[![License](https://img.shields.io/badge/License-Apache_2.0-F59E0B?style=flat-square)](./LICENSE)
+[![MCP](https://img.shields.io/badge/MCP_Server-8_Native_Tools-A855F7?style=flat-square)](./docs/INTEGRATIONS.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-64748B?style=flat-square)](./LICENSE)
 
 **English** | [简体中文](./README.zh-CN.md)
 
 ### **Git + Perfetto + Godbolt Compiler Explorer for Autonomous AI & MCP Agents.**
 
-*Record deterministic `.atrace` time-capsules (LLM + MCP + Merkle CoW workspace), replay & fork parallel agent universes at **0 token cost**, diagnose byte-exact KV-Cache prefix avalanches across `anthropic`/`openai`/`gemini`/`vllm`, compile prompts with `ContextCC (-O0..-O3)`, and isolate root-cause poison blocks via $O(\log_2 N)$ Causal Bisect + `ddmin`.*
+*Record deterministic `.atrace` time-capsules (LLM + MCP + Merkle CoW workspace), replay & fork parallel agent universes at **0 token cost**, diagnose byte-exact KV-Cache prefix avalanches across `anthropic`/`openai`/`gemini`/`deepseek`/`vllm`, compile prompts with `ContextCC (-O0..-O3)`, isolate root-cause poison blocks via $O(\log_2 N)$ Causal Bisect + `ddmin`, and plug into **Antigravity, Claude Code, Codex, DeepSeek, Cursor, Windsurf, Cline, Hermes, JS/TS, and Python** with one command.*
 
 </div>
 
@@ -70,6 +72,35 @@ flowchart LR
     Atrace --> Bisect
     Atrace ==>|"100% Local Browser Drag & Drop"| Studio
 ```
+
+---
+
+## Deploy Anywhere: Universal Plugin & SDK Matrix
+
+ChronoDAG v0.2.0 exposes a **native 8-tool MCP stdio server (`chronodag mcp-serve`)**, an **idempotent cross-host auto-installer (`chronodag install <host>`)**, turnkey bundles under [`plugins/`](./plugins/), and zero-dependency **JS/TS (`@chronodag/sdk`)** & **Python (`chronodag`)** SDKs.
+
+```bash
+# One-command deployment across your agent hosts (automatic .bak backups & clean uninstall)
+chronodag install antigravity     # Full Antigravity bundle (chronodag_mcp + Skill + Rules + Logo)
+chronodag install claude-code     # Claude Code MCP + `chronodag wrap -host claude`
+chronodag install codex           # OpenAI Codex CLI (~/.codex/config.toml [mcp_servers.chronodag])
+chronodag install cursor          # Cursor / Windsurf / Cline / Claude Desktop JSON merge
+chronodag install deepseek        # DeepSeek 64-tok 90%-discount Context Caching proxy + env
+chronodag install all --dry-run   # Preview all 10 supported hosts without writing disk
+```
+
+| Ecosystem / Host | Install / Entry Point | Native Integration |
+| :--- | :--- | :--- |
+| **Google Antigravity** | `chronodag install antigravity` | Full plugin bundle (`plugins/antigravity/`, `chronodag_mcp` 8 tools + Skill + Rules) |
+| **Claude Code & Desktop** | `chronodag install claude-code` / `claude-desktop` | Idempotent MCP JSON merge + `chronodag wrap -host claude` |
+| **OpenAI Codex CLI** | `chronodag install codex` | Comment-preserving TOML `[mcp_servers.chronodag]` + `chronodag wrap -host codex` |
+| **DeepSeek (`chat`/`reasoner`)** | `chronodag wrap -host deepseek -- <cmd>` | `DEEPSEEK_BASE_URL` proxy + 64-tok 90% discount KV policy (`3.2% -> 86.7%` hit, `-77.2%` cost on `-O1`) |
+| **Cursor / Windsurf / Cline / Hermes** | `chronodag install cursor\|windsurf\|cline\|hermes` | Turnkey MCP JSON/TOML + proxy templates (`plugins/universal-mcp/`) |
+| **Universal JS/TS SDK** | [`sdk/js/`](./sdk/js/) (`@chronodag/sdk`, 0 deps) | `ChronoDAGClient`, `createFetchInterceptor()`, `ChronoDAGProxySession`, `ChronoDAGMCPClient`, `ChronoDAGWasm` |
+| **Python SDK** | [`sdk/python/`](./sdk/python/) (`chronodag`, 0 deps) | `ChronoSession`, `@trace`, `DeepSeekAdapter`, `ChronoDAGPlugin` (`install` / `mcp_call`) |
+| **Live Browser Studio** | [`gaoyitao403-hub.github.io/GasChronoDAG`](https://gaoyitao403-hub.github.io/GasChronoDAG/) | 100% offline `chronodag.wasm` + interactive `Plug & Deploy` modal |
+
+See [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md) for full host config paths, all 8 MCP tool schemas, and JS/TS/Python recipes.
 
 ---
 
@@ -212,6 +243,7 @@ print(replay_sess.compile(opt_level="O2", backend="anthropic"))
 
 ## Documentation & Deep Dives
 
+- **Universal Plugin & Integration Guide**: [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md) — One-command installer (`antigravity`, `claude-code`, `codex`, `deepseek`, `cursor`, `windsurf`, `cline`, `hermes`), 8 native MCP tools, `@chronodag/sdk` (JS/TS), and `DeepSeekAdapter` / `ChronoDAGPlugin`.
 - **RFC Container Specification**: [`docs/SPEC_ATRACE.md`](./docs/SPEC_ATRACE.md) — Normative `.atrace` v1 (`CDAG\x01`) wire framing, two-tier SHA-256 verification, and deterministic Merkle rules.
 - **Systems Architecture Whitepaper**: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — Formal data structures, $O(|\Delta|\cdot D)$ subtree-pruning proofs, Leaf-First Radix LRU, `ContextCC` IR passes, and Zeller `ddmin`.
 - **Reproducible Benchmark Report**: [`benchmarks/RESULTS.md`](./benchmarks/RESULTS.md) — Empirical measurements across Merkle CoW, Proxy Overhead, 4-Backend ContextCC Matrix, and Causal Bisect.

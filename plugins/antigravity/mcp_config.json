@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "chronodag_mcp": {
+      "command": "chronodag",
+      "args": [
+        "mcp-serve"
+      ]
+    }
+  }
+}

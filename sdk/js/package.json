@@ -1,0 +1,43 @@
+{
+  "name": "@chronodag/sdk",
+  "version": "0.2.0",
+  "description": "Zero-dependency Universal JS/TS SDK for ChronoDAG: CLI bridge, transparent HTTP/SSE fetch interceptor (OpenAI/Anthropic/Gemini/DeepSeek), MCP stdio JSON-RPC 2.0 client, and offline WebAssembly engine loader.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "src/",
+    "types/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "chronodag",
+    "ai-agents",
+    "kv-cache",
+    "context-compiler",
+    "deepseek",
+    "mcp",
+    "wasm",
+    "time-travel-debugging"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gaoyitao403-hub/GasChronoDAG.git",
+    "directory": "sdk/js"
+  },
+  "homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}

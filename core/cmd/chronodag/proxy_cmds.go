@@ -382,7 +382,8 @@ func cmdWrap(args []string, stdout, stderr io.Writer) error {
 	}
 
 	fs := flag.NewFlagSet("wrap", flag.ContinueOnError)
-	upstream := fs.String("upstream", "", "upstream LLM API base URL")
+	hostFlag := fs.String("host", "auto", "target host/provider profile (auto|codex|claude|deepseek|gemini|openai)")
+	upstream := fs.String("upstream", "", "upstream LLM API base URL (auto-filled from -host if omitted)")
 	outPath := fs.String("out", "session.atrace", "output .atrace capsule file path")
 	branch := fs.String("branch", "main", "recording branch name")
 	workspace := fs.String("workspace", ".", "workspace directory to snapshot with Merkle tree")
@@ -394,14 +395,19 @@ func cmdWrap(args []string, stdout, stderr io.Writer) error {
 		cmdArgs = fs.Args()
 	}
 	if len(cmdArgs) == 0 {
-		return errors.New("usage: chronodag wrap [-upstream <url>] [-out trace.atrace] [-workspace .] -- <command> [args...]")
+		return errors.New("usage: chronodag wrap [-host auto|codex|claude|deepseek|gemini|openai] [-upstream <url>] [-out trace.atrace] [-workspace .] -- <command> [args...]")
+	}
+
+	resolvedHost, resolvedUpstream, err := resolveWrapHostAndUpstream(*hostFlag, *upstream, cmdArgs)
+	if err != nil {
+		return err
 	}
 
 	hook, memCAS := makeWorkspaceSnapshotHook(*workspace)
 
 	proxySrv, err := proxy.NewServer(proxy.Config{
 		Mode:           proxy.ModeRecord,
-		UpstreamURL:    *upstream,
+		UpstreamURL:    resolvedUpstream,
 		BranchName:     *branch,
 		OnNodeRecorded: hook,
 	})
@@ -443,14 +449,7 @@ func cmdWrap(args []string, stdout, stderr io.Writer) error {
 	child.Stdout = stdout
 	child.Stderr = stderr
 	child.Stdin = os.Stdin
-	child.Env = append(os.Environ(),
-		"CHRONODAG_PROXY_URL="+proxyURL,
-		"OPENAI_BASE_URL="+proxyURL+"/v1",
-		"OPENAI_API_BASE="+proxyURL+"/v1",
-		"ANTHROPIC_BASE_URL="+proxyURL,
-		"GEMINI_BASE_URL="+proxyURL,
-		"GOOGLE_GEMINI_BASE_URL="+proxyURL,
-	)
+	child.Env = append(os.Environ(), buildWrapProxyEnv(proxyURL, resolvedHost, resolvedUpstream)...)
 
 	runErr := child.Run()
 	exitCode := 0
@@ -494,6 +493,78 @@ func cmdWrap(args []string, stdout, stderr io.Writer) error {
 	}
 	fmt.Fprintf(stdout, "ChronoDAG recorded capsule -> %s (%d nodes)\n", *outPath, len(capObj.Nodes))
 	return runErr
+}
+
+func resolveWrapHostAndUpstream(hostRaw, explicitUpstream string, cmdArgs []string) (string, string, error) {
+	h := strings.ToLower(strings.TrimSpace(hostRaw))
+	if h == "" {
+		h = "auto"
+	}
+
+	detectAuto := func() string {
+		joined := strings.ToLower(strings.Join(cmdArgs, " "))
+		switch {
+		case strings.Contains(joined, "claude"):
+			return "claude"
+		case strings.Contains(joined, "deepseek"):
+			return "deepseek"
+		case strings.Contains(joined, "gemini"):
+			return "gemini"
+		case strings.Contains(joined, "codex"):
+			return "codex"
+		}
+		switch {
+		case os.Getenv("DEEPSEEK_API_KEY") != "":
+			return "deepseek"
+		case os.Getenv("ANTHROPIC_API_KEY") != "":
+			return "claude"
+		case os.Getenv("GEMINI_API_KEY") != "" || os.Getenv("GOOGLE_API_KEY") != "":
+			return "gemini"
+		default:
+			return "openai"
+		}
+	}
+
+	if h == "auto" {
+		h = detectAuto()
+	}
+
+	var defaultUpstream string
+	switch h {
+	case "codex", "openai":
+		defaultUpstream = "https://api.openai.com"
+	case "claude", "claude-code", "anthropic":
+		h = "claude"
+		defaultUpstream = "https://api.anthropic.com"
+	case "deepseek":
+		defaultUpstream = "https://api.deepseek.com"
+	case "gemini":
+		defaultUpstream = "https://generativelanguage.googleapis.com"
+	default:
+		return "", "", fmt.Errorf("unsupported -host %q (expected auto|codex|claude|deepseek|gemini|openai)", hostRaw)
+	}
+
+	up := strings.TrimSpace(explicitUpstream)
+	if up == "" {
+		up = defaultUpstream
+	}
+	return h, up, nil
+}
+
+func buildWrapProxyEnv(proxyURL, resolvedHost, upstreamURL string) []string {
+	env := []string{
+		"CHRONODAG_PROXY_URL=" + proxyURL,
+		"CHRONODAG_HOST=" + resolvedHost,
+		"CHRONODAG_UPSTREAM_URL=" + upstreamURL,
+		"OPENAI_BASE_URL=" + proxyURL + "/v1",
+		"OPENAI_API_BASE=" + proxyURL + "/v1",
+		"ANTHROPIC_BASE_URL=" + proxyURL,
+		"DEEPSEEK_BASE_URL=" + proxyURL + "/v1",
+		"GEMINI_API_BASE_URL=" + proxyURL,
+		"GEMINI_BASE_URL=" + proxyURL,
+		"GOOGLE_GEMINI_BASE_URL=" + proxyURL,
+	}
+	return env
 }
 
 func minInt(a, b int) int {

@@ -118,6 +118,26 @@ def gemini_client_kwargs(
     }
 
 
+def deepseek_client_kwargs(
+    session_or_url: Optional[Any] = None,
+    *,
+    api_key: Optional[str] = None,
+    extra_headers: Optional[Mapping[str, str]] = None,
+) -> Dict[str, Any]:
+    """Return OpenAI-compatible kwargs preconfigured for DeepSeek (`DEEPSEEK_BASE_URL`)."""
+    base = _resolve_proxy_url(session_or_url)
+    headers = _chronodag_headers(session_or_url)
+    headers["X-ChronoDAG-Provider"] = "deepseek"
+    if extra_headers:
+        headers.update(extra_headers)
+    resolved_key = api_key or os.environ.get("DEEPSEEK_API_KEY") or "cdag-replay-key"
+    return {
+        "base_url": f"{base}/v1",
+        "api_key": resolved_key,
+        "default_headers": headers,
+    }
+
+
 class StdlibLLMClient:
     """Zero-dependency HTTP/SSE client supporting OpenAI, Anthropic, and Gemini wire formats."""
 
@@ -258,6 +278,124 @@ class StdlibLLMClient:
             headers={
                 "x-goog-api-key": self.api_key,
                 "X-ChronoDAG-Provider": "gemini",
+            },
+        )
+
+    def deepseek_chat(
+        self,
+        *,
+        model: str = "deepseek-chat",
+        messages: List[Dict[str, Any]],
+        tools: Optional[List[Dict[str, Any]]] = None,
+        temperature: float = 0.0,
+    ) -> Dict[str, Any]:
+        payload: Dict[str, Any] = {
+            "model": model,
+            "messages": messages,
+            "temperature": temperature,
+        }
+        if tools:
+            payload["tools"] = tools
+        return self._post_json(
+            "/v1/chat/completions",
+            payload,
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "X-ChronoDAG-Provider": "deepseek",
+            },
+        )
+
+
+class DeepSeekAdapter:
+    """Zero-dependency adapter for DeepSeek (`deepseek-chat` and `deepseek-reasoner`).
+
+    Automatically resolves `DEEPSEEK_BASE_URL` or the active `ChronoSession` proxy URL,
+    tags traffic with `X-ChronoDAG-Provider: deepseek` for 64-token Context Caching
+    forensics, and supports both JSON and streaming SSE chat completions.
+    """
+
+    DEFAULT_UPSTREAM = "https://api.deepseek.com"
+    MODEL_CHAT = "deepseek-chat"
+    MODEL_REASONER = "deepseek-reasoner"
+
+    def __init__(
+        self,
+        session_or_url: Optional[Any] = None,
+        *,
+        api_key: Optional[str] = None,
+        default_model: str = "deepseek-chat",
+        timeout: float = 60.0,
+    ) -> None:
+        self._session_or_url = session_or_url
+        self.api_key = api_key or os.environ.get("DEEPSEEK_API_KEY") or "cdag-deepseek-key"
+        self.default_model = default_model
+        self.timeout = timeout
+
+    @property
+    def base_url(self) -> str:
+        if self._session_or_url is not None or get_active_session() is not None:
+            return _resolve_proxy_url(self._session_or_url)
+        env_ds = os.environ.get("DEEPSEEK_BASE_URL", "").strip()
+        if env_ds:
+            cleaned = env_ds.rstrip("/")
+            if cleaned.endswith("/v1"):
+                cleaned = cleaned[:-3]
+            return cleaned
+        return self.DEFAULT_UPSTREAM
+
+    def client_kwargs(self, *, extra_headers: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
+        """Return OpenAI-SDK compatible kwargs routed through ChronoDAG with DeepSeek headers."""
+        return deepseek_client_kwargs(
+            self.base_url,
+            api_key=self.api_key,
+            extra_headers=extra_headers,
+        )
+
+    def chat(
+        self,
+        messages: List[Dict[str, Any]],
+        *,
+        model: Optional[str] = None,
+        tools: Optional[List[Dict[str, Any]]] = None,
+        temperature: float = 0.0,
+    ) -> Dict[str, Any]:
+        client = StdlibLLMClient(self.base_url, api_key=self.api_key, timeout=self.timeout)
+        return client.deepseek_chat(
+            model=model or self.default_model,
+            messages=messages,
+            tools=tools,
+            temperature=temperature,
+        )
+
+    def reason(
+        self,
+        messages: List[Dict[str, Any]],
+        *,
+        tools: Optional[List[Dict[str, Any]]] = None,
+    ) -> Dict[str, Any]:
+        """Convenience helper targeting `deepseek-reasoner`."""
+        return self.chat(messages, model=self.MODEL_REASONER, tools=tools)
+
+    def stream_chat(
+        self,
+        messages: List[Dict[str, Any]],
+        *,
+        model: Optional[str] = None,
+        tools: Optional[List[Dict[str, Any]]] = None,
+    ) -> Iterator[Dict[str, Any]]:
+        payload: Dict[str, Any] = {
+            "model": model or self.default_model,
+            "messages": messages,
+        }
+        if tools:
+            payload["tools"] = tools
+        client = StdlibLLMClient(self.base_url, api_key=self.api_key, timeout=self.timeout)
+        return client.stream_sse(
+            "/v1/chat/completions",
+            payload,
+            headers={
+                "Authorization": f"Bearer {self.api_key}",
+                "X-ChronoDAG-Provider": "deepseek",
             },
         )
 

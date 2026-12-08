@@ -69,6 +69,21 @@ func GetPolicy(backend string) BackendPolicy {
 			PrefillTokensPerMs: 28.0,
 			BaseLatencyMs:      38.0,
 		}
+	case schema.ProviderDeepSeek:
+		// DeepSeek Context Caching：64 Token 细粒度物理块对齐与 64 Token 最小前缀门槛，
+		// 缓存命中享 90% 折扣（$0.028/1M vs 普通输入 $0.28/1M），无写入附加费。
+		return BackendPolicy{
+			Name:               schema.ProviderDeepSeek,
+			BlockSizeTokens:    64,
+			MinPrefixTokens:    64,
+			MaxCachedBlocks:    4096,
+			MaxBreakpoints:     0,
+			InputUSDPer1M:      0.28,
+			CacheReadUSDPer1M:  0.028,
+			CacheWriteUSDPer1M: 0.28,
+			PrefillTokensPerMs: 24.0,
+			BaseLatencyMs:      36.0,
+		}
 	case schema.ProviderVLLM:
 		// vLLM PagedAttention Automatic Prefix Caching (APC)：16 Token 细粒度物理页块，
 		// 16 Token 即可命中，但受本地单卡 GPU HBM 显存块池容量限制（默认 384 块 = 6144 Token），
@@ -90,12 +105,13 @@ func GetPolicy(backend string) BackendPolicy {
 	}
 }
 
-// AllPolicies 返回全部四种标准后端策略列表，方便基准评测遍历。
+// AllPolicies 返回全部五种标准后端策略列表，方便基准评测遍历。
 func AllPolicies() []BackendPolicy {
 	return []BackendPolicy{
 		GetPolicy(schema.ProviderAnthropic),
 		GetPolicy(schema.ProviderOpenAI),
 		GetPolicy(schema.ProviderGemini),
+		GetPolicy(schema.ProviderDeepSeek),
 		GetPolicy(schema.ProviderVLLM),
 	}
 }

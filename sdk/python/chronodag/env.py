@@ -15,6 +15,7 @@ PROXY_ENV_KEYS = (
     "OPENAI_BASE_URL",
     "OPENAI_API_BASE",
     "ANTHROPIC_BASE_URL",
+    "DEEPSEEK_BASE_URL",
     "GOOGLE_GEMINI_BASE_URL",
     "GEMINI_API_BASE",
     "CHRONODAG_PROXY_URL",
@@ -48,6 +49,7 @@ def build_proxy_env(
         "OPENAI_BASE_URL": openai_base,
         "OPENAI_API_BASE": openai_base,
         "ANTHROPIC_BASE_URL": base,
+        "DEEPSEEK_BASE_URL": openai_base,
         "GOOGLE_GEMINI_BASE_URL": base,
         "GEMINI_API_BASE": base,
         "CHRONODAG_PROXY_URL": base,
@@ -66,6 +68,8 @@ def build_proxy_env(
             env["ANTHROPIC_API_KEY"] = "cdag-deterministic-replay-key"
         if not os.environ.get("GEMINI_API_KEY"):
             env["GEMINI_API_KEY"] = "cdag-deterministic-replay-key"
+        if not os.environ.get("DEEPSEEK_API_KEY"):
+            env["DEEPSEEK_API_KEY"] = "cdag-deterministic-replay-key"
 
     return env
 

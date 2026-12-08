@@ -53,10 +53,12 @@ jobs:
             cp "$GOROOT_DIR/misc/wasm/wasm_exec.js" ../web/public/wasm/wasm_exec.js
           fi
 
-      - name: Generate Canonical .atrace Demo Capsules
+      - name: Generate Canonical .atrace Demo Capsules & Run v0.2.0 Smoke Tests
         run: |
           ./bin/chronodag demo -out core/examples/fixtures
           ./bin/chronodag demo -out web/public/capsules
+          ./bin/chronodag install all --dry-run --print >/dev/null
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"0.2.0"}}}\n{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}\n{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}\n' | ./bin/chronodag mcp-serve | grep -q "chronodag_xray"
           ls -lh bin/chronodag web/public/wasm/chronodag.wasm web/public/capsules/
 
       - name: Upload Engine & WASM Artifacts
@@ -133,3 +135,31 @@ jobs:
         env:
           CHRONODAG_BIN: ${{ github.workspace }}/bin/chronodag
         run: python -m pytest -v
+
+  js-sdk:
+    name: Universal JS/TS SDK (@chronodag/sdk) Tests
+    needs: go-engine-and-wasm
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Compiled CLI, WASM & Capsule Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: chronodag-engine-artifacts
+          path: .
+
+      - name: Make CLI Executable
+        run: chmod +x bin/chronodag
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run JS/TS SDK Unit, Proxy, WASM & MCP Tests
+        working-directory: sdk/js
+        env:
+          CHRONODAG_BIN: ${{ github.workspace }}/bin/chronodag
+        run: npm test

@@ -28,16 +28,20 @@ import (
 	"github.com/chronodag/chronodag/pkg/schema"
 )
 
-const cliVersion = "0.1.0"
+const cliVersion = "0.2.0"
 
 func main() {
-	if err := runCLI(os.Args[1:], os.Stdout, os.Stderr); err != nil {
+	if err := runCLIWithIO(os.Args[1:], os.Stdin, os.Stdout, os.Stderr); err != nil {
 		fmt.Fprintf(os.Stderr, "error: %v\n", err)
 		os.Exit(1)
 	}
 }
 
 func runCLI(args []string, stdout, stderr io.Writer) error {
+	return runCLIWithIO(args, os.Stdin, stdout, stderr)
+}
+
+func runCLIWithIO(args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 	if len(args) == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "help" {
 		printUsage(stdout)
 		return nil
@@ -69,6 +73,12 @@ func runCLI(args []string, stdout, stderr io.Writer) error {
 		return cmdReplay(subArgs, stdout, stderr)
 	case "wrap":
 		return cmdWrap(subArgs, stdout, stderr)
+	case "mcp-serve":
+		return cmdMCPServe(subArgs, stdin, stdout, stderr)
+	case "install":
+		return cmdInstall(subArgs, stdout)
+	case "uninstall":
+		return cmdUninstall(subArgs, stdout)
 	default:
 		printUsage(stderr)
 		return fmt.Errorf("unknown subcommand %q", sub)
@@ -90,7 +100,10 @@ Commands:
   fork      Fork a new counterfactual parallel universe branch from any historical node
   wrap      Run any agent command behind transparent HTTP/SSE recording proxy + Merkle snapshots
   replay    Start zero-token deterministic replay proxy or materialize a historical workspace tree
-  serve     Start transparent HTTP/SSE proxy server (record|replay|fork) with graceful flush API`)
+  serve     Start transparent HTTP/SSE proxy server (record|replay|fork) with graceful flush API
+  mcp-serve Start native stdio JSON-RPC 2.0 MCP server exposing all 8 ChronoDAG tools
+  install   Auto-deploy ChronoDAG MCP plugin/config to Antigravity, Codex, Claude, Cursor, DeepSeek, etc.
+  uninstall Cleanly remove ChronoDAG plugin/config from target host(s) while preserving user settings`)
 }
 
 // reorderFlags 允许用户将位置参数（如 capsule.atrace）写在 flags 之前或之后，统一兼容标准 Go flag 解析。
@@ -211,7 +224,7 @@ func cmdDemo(args []string, stdout io.Writer) error {
 func cmdXRay(args []string, stdout io.Writer) error {
 	fs := flag.NewFlagSet("xray", flag.ContinueOnError)
 	branch := fs.String("branch", "", "branch name to analyze (defaults to capsule defaultBranch)")
-	backend := fs.String("backend", schema.ProviderAnthropic, "KV-cache backend policy (anthropic|openai|gemini|vllm)")
+	backend := fs.String("backend", schema.ProviderAnthropic, "KV-cache backend policy (anthropic|openai|gemini|deepseek|vllm)")
 	asJSON := fs.Bool("json", false, "output structured JSON report")
 	if err := fs.Parse(reorderFlags(args, map[string]bool{"json": true})); err != nil {
 		return err
@@ -259,7 +272,7 @@ func cmdCompile(args []string, stdout io.Writer) error {
 	optO3 := fs.Bool("O3", false, "optimization level O3 (O2 + VirtualPageSwap)")
 	optStr := fs.String("opt", "", "explicit optimization level (O0|O1|O2|O3)")
 	branch := fs.String("branch", "", "branch name to compile")
-	backend := fs.String("backend", schema.ProviderAnthropic, "KV-cache backend policy (anthropic|openai|gemini|vllm)")
+	backend := fs.String("backend", schema.ProviderAnthropic, "KV-cache backend policy (anthropic|openai|gemini|deepseek|vllm)")
 	asJSON := fs.Bool("json", false, "output structured JSON report")
 	bools := map[string]bool{"O0": true, "O1": true, "O2": true, "O3": true, "json": true}
 	if err := fs.Parse(reorderFlags(args, bools)); err != nil {

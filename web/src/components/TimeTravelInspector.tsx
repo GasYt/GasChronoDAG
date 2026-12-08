@@ -236,7 +236,27 @@ export const TimeTravelInspector: React.FC<TimeTravelInspectorProps> = ({
     }, [selectedFilePath, diffScope, stepDiffs, cumulativeDiffs, snapshotDiffs]);
 
   const copyText = (id: string, text: string) => {
-    navigator.clipboard?.writeText(text);
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'true');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch {
+        // 无剪贴板权限环境静默兜底
+      } finally {
+        document.body.removeChild(ta);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      void navigator.clipboard.writeText(text).catch(() => fallbackCopy());
+    } else {
+      fallbackCopy();
+    }
     setCopiedId(id);
     setTimeout(() => setCopiedId(''), 1400);
   };

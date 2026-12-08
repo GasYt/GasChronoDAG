@@ -1,0 +1,20 @@
+{
+  "name": "chronodag",
+  "version": "0.2.0",
+  "description": "Deterministic time-travel debugger, KV-Cache X-Ray (Anthropic/OpenAI/Gemini/DeepSeek/vLLM), ContextCC compiler (-O0..-O3), and Causal Bisect MCP server for Claude Code.",
+  "author": {
+    "name": "The ChronoDAG Authors",
+    "url": "https://github.com/gaoyitao403-hub/GasChronoDAG"
+  },
+  "homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+  "repository": "https://github.com/gaoyitao403-hub/GasChronoDAG",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ai-agents",
+    "kv-cache",
+    "context-compiler",
+    "time-travel-debugging",
+    "causal-bisect",
+    "mcp"
+  ]
+}

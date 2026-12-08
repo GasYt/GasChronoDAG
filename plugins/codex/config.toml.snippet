@@ -1,0 +1,8 @@
+# ChronoDAG MCP Server configuration snippet for OpenAI Codex CLI (~/.codex/config.toml)
+# Automated idempotent install: chronodag install codex
+
+[mcp_servers.chronodag]
+command = "chronodag"
+args = ["mcp-serve"]
+startup_timeout_sec = 15
+tool_timeout_sec = 60

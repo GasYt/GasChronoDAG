@@ -23,6 +23,7 @@ import { TimeTravelInspector } from './components/TimeTravelInspector';
 import { TimelineScrubberBar } from './components/TimelineScrubberBar';
 import { KVCacheXRayView } from './components/KVCacheXRayView';
 import { CausalBisectLab } from './components/CausalBisectLab';
+import { PluginInstallModal } from './components/PluginInstallModal';
 
 export const App: React.FC = () => {
   // 顶层选择器 Key（内置 slug 或本地上传 capsule.id）-> 真实 WASM 内核 capsule.id 映射
@@ -63,6 +64,7 @@ export const App: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [playbackMs, setPlaybackMs] = useState<number>(900);
   const [isDraggingFile, setIsDraggingFile] = useState<boolean>(false);
+  const [pluginModalOpen, setPluginModalOpen] = useState<boolean>(false);
 
   const syncTelemetry = useCallback(() => {
     setWasmLatencyMs(wasmBridge.lastCallLatencyMs);
@@ -416,6 +418,7 @@ export const App: React.FC = () => {
         wasmLatencyMs={wasmLatencyMs}
         wasmSizeKB={wasmSizeKB}
         isLoading={isLoading}
+        onOpenPluginModal={() => setPluginModalOpen(true)}
       />
 
       {/* 主工作区 */}
@@ -537,6 +540,12 @@ export const App: React.FC = () => {
           onChangeSpeed={setPlaybackMs}
         />
       )}
+
+      {/* v0.2.0 一键部署多宿主插件与 SDK 交互弹窗 */}
+      <PluginInstallModal
+        open={pluginModalOpen}
+        onClose={() => setPluginModalOpen(false)}
+      />
     </div>
   );
 };
