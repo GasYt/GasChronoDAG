@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go-engine-and-wasm:
+    name: Go Core Engine (-race) & WASM Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.x'
+          check-latest: true
+          cache: false
+
+      - name: Run Go Vet & Race-Enabled Tests
+        working-directory: core
+        run: |
+          go vet ./...
+          go test -v -race ./...
+
+      - name: Build Native CLI Binary
+        working-directory: core
+        run: |
+          mkdir -p ../bin
+          go build -trimpath -o ../bin/chronodag ./cmd/chronodag
+
+      - name: Compile WebAssembly Target & Copy wasm_exec.js
+        working-directory: core
+        run: |
+          mkdir -p ../web/public/wasm ../web/public/capsules
+          GOOS=js GOARCH=wasm go build -trimpath -o ../web/public/wasm/chronodag.wasm ./cmd/wasm
+          GOROOT_DIR="$(go env GOROOT)"
+          if [ -f "$GOROOT_DIR/lib/wasm/wasm_exec.js" ]; then
+            cp "$GOROOT_DIR/lib/wasm/wasm_exec.js" ../web/public/wasm/wasm_exec.js
+          else
+            cp "$GOROOT_DIR/misc/wasm/wasm_exec.js" ../web/public/wasm/wasm_exec.js
+          fi
+
+      - name: Generate Canonical .atrace Demo Capsules
+        run: |
+          ./bin/chronodag demo -out core/examples/fixtures
+          ./bin/chronodag demo -out web/public/capsules
+          ls -lh bin/chronodag web/public/wasm/chronodag.wasm web/public/capsules/
+
+      - name: Upload Engine & WASM Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: chronodag-engine-artifacts
+          path: |
+            bin/chronodag
+            core/examples/fixtures/*.atrace
+            web/public/wasm/chronodag.wasm
+            web/public/wasm/wasm_exec.js
+            web/public/capsules/*.atrace
+
+  web-studio:
+    name: ChronoDAG Web Studio Build
+    needs: go-engine-and-wasm
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download WASM & Capsule Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: chronodag-engine-artifacts
+          path: .
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Dependencies & Build Web Studio
+        working-directory: web
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+          npm run build
+          test -f dist/index.html
+          test -f dist/wasm/chronodag.wasm
+
+  python-sdk:
+    name: Python SDK End-to-End Pytest
+    needs: go-engine-and-wasm
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download Compiled CLI Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: chronodag-engine-artifacts
+          path: .
+
+      - name: Make CLI Executable
+        run: chmod +x bin/chronodag
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install SDK & Pytest
+        run: |
+          python -m pip install --upgrade pip pytest
+          python -m pip install -e sdk/python
+
+      - name: Run Python SDK Unit & Proxy E2E Tests
+        working-directory: sdk/python
+        env:
+          CHRONODAG_BIN: ${{ github.workspace }}/bin/chronodag
+        run: python -m pytest -v

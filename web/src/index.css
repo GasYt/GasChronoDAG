@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: #1E2638;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0B0E14;
+    color: #E2E8F0;
+    overflow: hidden;
+  }
+}
+
+/* 航天级控制台背景微网格与精密滚动条 */
+.bg-console-grid {
+  background-color: #0B0E14;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.05), transparent 55%),
+    linear-gradient(to right, rgba(30, 38, 56, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 38, 56, 0.35) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 38, 56, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 38, 56, 0.45) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* 定制高对比度窄滚动条，杜绝浏览器粗糙原生样式 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090C11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2638;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #33415E;
+}
+
+/* 等宽数字对齐，确保 Token / 延迟 / 美元指标跳动不抖动 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 自定义高精度时间轴滑块 */
+input[type='range'].chrono-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].chrono-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #181E2C;
+  border: 1px solid #2A354D;
+}
+
+input[type='range'].chrono-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00E5FF;
+  border: 2px solid #0B0E14;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+input[type='range'].chrono-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.95);
+}

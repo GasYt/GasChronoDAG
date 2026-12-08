@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="ChronoDAG: Deterministic Time-Travel Debugger, Counterfactual Multiverse Engine and KV-Cache Context Compiler for AI Agents">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090E"/>
+      <stop offset="50%" stop-color="#0B0E14"/>
+      <stop offset="100%" stop-color="#0F1523"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow" cx="72%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#0EA5E9" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="emeraldGlow" cx="85%" cy="22%" r="30%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <linearGradient id="cardBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#1E293B" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.45"/>
+    </linearGradient>
+
+    <linearGradient id="hitBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <pattern id="gridMinor" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.45"/>
+    </pattern>
+
+    <pattern id="gridMajor" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="url(#gridMinor)"/>
+      <path d="M 120 0 L 0 0 0 120" fill="none" stroke="#334155" stroke-width="0.9" stroke-opacity="0.45"/>
+    </pattern>
+
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Deep-Space Engineering Canvas -->
+  <rect width="1280" height="420" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1280" height="420" rx="16" fill="url(#gridMajor)"/>
+  <rect width="1280" height="420" rx="16" fill="url(#cyanGlow)"/>
+  <rect width="1280" height="420" rx="16" fill="url(#emeraldGlow)"/>
+  <rect x="1" y="1" width="1278" height="418" rx="15" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Top Telemetry Frame Accents -->
+  <path d="M 28 18 L 76 18 M 18 28 L 18 76" stroke="#22D3EE" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M 1252 18 L 1204 18 M 1262 28 L 1262 76" stroke="#34D399" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M 28 402 L 76 402 M 18 392 L 18 344" stroke="#334155" stroke-width="2" stroke-opacity="0.8"/>
+  <path d="M 1252 402 L 1204 402 M 1262 392 L 1262 344" stroke="#334155" stroke-width="2" stroke-opacity="0.8"/>
+
+  <!-- LEFT COLUMN: Brand Identity & Core Positioning -->
+  <g transform="translate(56, 54)">
+    <!-- Protocol Badge -->
+    <rect x="0" y="0" width="438" height="28" rx="14" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="16" cy="14" r="4.5" fill="#22D3EE" filter="url(#softGlow)"/>
+    <text x="30" y="18" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.1">
+      CDAG\x01 &#183; PURE GO + ZERO-BACKEND WASM ENGINE
+    </text>
+
+    <!-- Main Logo Wordmark -->
+    <text x="0" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.8">
+      <tspan fill="#F8FAFC">Chrono</tspan><tspan fill="url(#brandGrad)">DAG</tspan>
+    </text>
+
+    <!-- Tagline -->
+    <text x="2" y="140" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="600">
+      Time-Travel Debugger, Multiverse Engine &amp; KV-Cache Compiler
+    </text>
+    <text x="2" y="168" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="400">
+      Git + Perfetto + Godbolt Compiler Explorer for Autonomous AI &amp; MCP Agents
+    </text>
+
+    <!-- 4 Engineering Pillar Badges (2x2 Grid) -->
+    <g transform="translate(0, 198)">
+      <!-- Pill 1 -->
+      <rect x="0" y="0" width="246" height="44" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="0" y="0" width="4" height="44" rx="2" fill="#22D3EE"/>
+      <text x="16" y="19" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">MERKLE CoW SNAPSHOTS</text>
+      <text x="16" y="35" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">SHA-256 CAS &#183; Line Unified Diff</text>
+
+      <!-- Pill 2 -->
+      <rect x="260" y="0" width="256" height="44" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="260" y="0" width="4" height="44" rx="2" fill="#34D399"/>
+      <text x="276" y="19" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">0-TOKEN REPLAY &amp; FORK</text>
+      <text x="276" y="35" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">HTTP/SSE + MCP JSON-RPC Tap</text>
+
+      <!-- Pill 3 -->
+      <rect x="0" y="56" width="246" height="44" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="0" y="56" width="4" height="44" rx="2" fill="#F59E0B"/>
+      <text x="16" y="75" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">ContextCC (-O0..-O3)</text>
+      <text x="16" y="91" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Radix KV X-Ray &#183; IR Def-Use Pass</text>
+
+      <!-- Pill 4 -->
+      <rect x="260" y="56" width="256" height="44" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2"/>
+      <rect x="260" y="56" width="4" height="44" rx="2" fill="#F43F5E"/>
+      <text x="276" y="75" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700">O(log N) CAUSAL BISECT</text>
+      <text x="276" y="91" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Temporal Bisect + ddmin + CRS</text>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: Aerospace Multiverse DAG & KV-Cache X-Ray Schematic Console -->
+  <g transform="translate(612, 38)">
+    <!-- Console Outer Window -->
+    <rect x="0" y="0" width="616" height="344" rx="12" fill="#090D16" fill-opacity="0.92" stroke="url(#cardBorder)" stroke-width="1.5"/>
+
+    <!-- Window Title Bar -->
+    <rect x="1" y="1" width="614" height="32" rx="11" fill="#0F172A"/>
+    <line x1="0" y1="33" x2="616" y2="33" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="#F43F5E"/>
+    <circle cx="33" cy="17" r="4.5" fill="#F59E0B"/>
+    <circle cx="48" cy="17" r="4.5" fill="#10B981"/>
+    <text x="70" y="21" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+      studio://auth-jwt-regression.atrace &#8212; Multiverse &amp; ContextCC Inspector
+    </text>
+    <rect x="520" y="8" width="82" height="18" rx="4" fill="#064E3B" stroke="#10B981" stroke-width="0.8"/>
+    <text x="530" y="20" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">WASM READY</text>
+
+    <!-- PANEL A: Multiverse Counterfactual DAG -->
+    <text x="20" y="56" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1">
+      COUNTERFACTUAL EXECUTION DAG
+    </text>
+
+    <!-- Branch Track: fix/jwt-clock-skew (Upper Emerald Track) -->
+    <path d="M 248 134 C 282 134, 288 82, 330 82 L 542 82" fill="none" stroke="#10B981" stroke-width="2.4" filter="url(#softGlow)"/>
+    <!-- Branch Track: main (Center Incident Track) -->
+    <line x1="56" y1="134" x2="348" y2="134" stroke="#38BDF8" stroke-width="2.4"/>
+    <line x1="348" y1="134" x2="542" y2="134" stroke="#F43F5E" stroke-width="2.4" stroke-dasharray="5,4"/>
+    <!-- Branch Track: opt/context-O3 (Lower Cyan Compiled Track) -->
+    <path d="M 152 134 C 186 134, 196 186, 238 186 L 542 186" fill="none" stroke="#22D3EE" stroke-width="2.2"/>
+
+    <!-- Nodes on main -->
+    <circle cx="56" cy="134" r="7" fill="#0B0E14" stroke="#38BDF8" stroke-width="2.5"/>
+    <text x="42" y="156" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">s01</text>
+
+    <circle cx="152" cy="134" r="7" fill="#0B0E14" stroke="#38BDF8" stroke-width="2.5"/>
+    <text x="138" y="156" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">s12</text>
+
+    <circle cx="248" cy="134" r="7.5" fill="#38BDF8" stroke="#E0F2FE" stroke-width="2"/>
+    <text x="234" y="156" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">s18</text>
+
+    <!-- Culprit Node s19 with Causal Bisect Target Reticle -->
+    <circle cx="348" cy="134" r="15" fill="#F43F5E" fill-opacity="0.18" stroke="#F43F5E" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <circle cx="348" cy="134" r="8" fill="#F43F5E" filter="url(#softGlow)"/>
+    <rect x="304" y="148" width="94" height="17" rx="4" fill="#4C0519" stroke="#F43F5E" stroke-width="0.9"/>
+    <text x="310" y="160" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">s19 CRS=0.96</text>
+
+    <!-- Failed Head s32 -->
+    <circle cx="542" cy="134" r="7.5" fill="#0B0E14" stroke="#F43F5E" stroke-width="2.5"/>
+    <text x="470" y="123" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">main &#183; FAIL</text>
+
+    <!-- Nodes on fix/jwt-clock-skew -->
+    <circle cx="348" cy="82" r="7" fill="#064E3B" stroke="#34D399" stroke-width="2.2"/>
+    <text x="315" y="68" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">prompt_edit</text>
+
+    <circle cx="445" cy="82" r="7" fill="#064E3B" stroke="#34D399" stroke-width="2.2"/>
+    <circle cx="542" cy="82" r="8" fill="#10B981" filter="url(#softGlow)"/>
+    <rect x="444" y="54" width="152" height="18" rx="4" fill="#064E3B" stroke="#10B981" stroke-width="0.9"/>
+    <text x="451" y="66" fill="#A7F3D0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">fix/clock-skew &#183; PASS</text>
+
+    <!-- Nodes on opt/context-O3 -->
+    <circle cx="268" cy="186" r="6.5" fill="#083344" stroke="#22D3EE" stroke-width="2"/>
+    <circle cx="410" cy="186" r="6.5" fill="#083344" stroke="#22D3EE" stroke-width="2"/>
+    <circle cx="542" cy="186" r="7.5" fill="#22D3EE" filter="url(#softGlow)"/>
+    <rect x="430" y="195" width="166" height="18" rx="4" fill="#083344" stroke="#22D3EE" stroke-width="0.9"/>
+    <text x="438" y="207" fill="#A5F3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">opt/context-O3 &#183; 0 TOK</text>
+
+    <!-- Divider -->
+    <line x1="18" y1="224" x2="598" y2="224" stroke="#1E293B" stroke-width="1"/>
+
+    <!-- PANEL B: KV-Cache Radix Waterfall & ContextCC Telemetry -->
+    <text x="20" y="244" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1">
+      KV-CACHE RADIX X-RAY &amp; ContextCC (-O0 vs -O3)
+    </text>
+
+    <!-- Row 1: O0 Uncompiled Bust -->
+    <text x="20" y="272" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">-O0 Raw</text>
+    <rect x="92" y="259" width="84" height="18" rx="3" fill="#059669" fill-opacity="0.75"/>
+    <text x="108" y="272" fill="#ECFDF5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">PREFIX HIT</text>
+    <rect x="180" y="259" width="276" height="18" rx="3" fill="#881337" stroke="#F43F5E" stroke-width="1"/>
+    <text x="190" y="272" fill="#FECDD3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">BUST @ byte 1408 &#183; DYNAMIC_TIMESTAMP</text>
+    <text x="468" y="272" fill="#FB7185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">Hit 19.4%</text>
+
+    <!-- Row 2: O3 Compiled Prefix -->
+    <text x="20" y="302" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">-O3 IR</text>
+    <rect x="92" y="289" width="224" height="18" rx="3" fill="url(#hitBar)"/>
+    <text x="122" y="302" fill="#022C22" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="800">CANONICAL RADIX CACHE HIT</text>
+    <rect x="320" y="289" width="136" height="18" rx="3" fill="#0F172A" stroke="#22D3EE" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="330" y="302" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">DEAD_READ ELIDED</text>
+    <text x="468" y="302" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">Hit 91.8%</text>
+
+    <!-- Bottom Status Strip -->
+    <text x="20" y="330" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">
+      PASSES: CanonicalPrefixHoist &#8594; DeadReadElimination &#8594; FailedLoopFolding &#8594; VirtualPageSwap
+    </text>
+  </g>
+</svg>
