@@ -48,6 +48,9 @@ ENV/
 benchmarks/.tmp_bench/
 benchmarks/scratch/
 
+# Local promotional videos & temporary render frames
+promo/
+
 # IDE & OS metadata
 .idea/
 .vscode/*
