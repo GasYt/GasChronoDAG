@@ -138,19 +138,54 @@ func antigravityBundleRelativePaths() []string {
 	}
 }
 
-func buildAntigravityFiles(binPath string) (map[string]string, error) {
-	pluginJSONObj := map[string]any{
-		"name":        "chronodag",
-		"displayName": "ChronoDAG Time-Travel & Context Compiler",
-		"version":     PluginVersion,
-		"description": "Deterministic time-travel debugging, Merkle FS diffing, KV-Cache X-Ray, ContextCC O0-O3 compiler, and two-stage Causal Bisect for AI agents.",
-		"author":      "ChronoDAG Contributors",
-		"license":     "Apache-2.0",
-		"homepage":    "https://github.com/gaoyitao403-hub/GasChronoDAG",
-		"logo":        "assets/logo.svg",
-		"mcpConfig":   "mcp_config.json",
-		"skills":      []string{"skills/chronodag/SKILL.md"},
-		"rules":       []string{"rules/AGENTS.md"},
+func buildAntigravityFiles(binPath, lang string) (map[string]string, error) {
+	isZH := NormalizeLang(lang) == "zh"
+
+	var pluginJSONObj map[string]any
+	if isZH {
+		pluginJSONObj = map[string]any{
+			"name":        "chronodag",
+			"displayName": "ChronoDAG 中文版",
+			"version":     PluginVersion,
+			"description": "面向 AI 智能体的确定性时空调试器、平行宇宙分叉引擎、KV-Cache X 光机（支持 Anthropic/OpenAI/Gemini/DeepSeek/vLLM）、ContextCC 上下文编译器与 O(log N) 因果二分归因工具。",
+			"logo":        "assets/logo.svg",
+			"suggestedPrompts": []string{
+				"用 ChronoDAG 分析 kv-cache-avalanche.atrace 在 DeepSeek 与 Anthropic 下的缓存击穿原因",
+				"用 ContextCC -O3 编译 infinite-test-loop.atrace 并汇总 Token 削减与省费比例",
+				"对 auth-jwt-regression.atrace 运行因果二分，定位引发回归的罪魁祸首步骤与毒上下文",
+			},
+			"author": map[string]string{
+				"name": "GasYt",
+				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG",
+			},
+			"homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+			"repository": map[string]string{
+				"type": "git",
+				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG.git",
+			},
+		}
+	} else {
+		pluginJSONObj = map[string]any{
+			"name":        "chronodag",
+			"displayName": "ChronoDAG",
+			"version":     PluginVersion,
+			"description": "Deterministic time-travel debugger, counterfactual multiverse engine, KV-Cache X-Ray (Anthropic/OpenAI/Gemini/DeepSeek/vLLM), ContextCC compiler, and O(log N) Causal Bisect for AI agents.",
+			"logo":        "assets/logo.svg",
+			"suggestedPrompts": []string{
+				"Audit KV-Cache prefix busts on kv-cache-avalanche.atrace across DeepSeek and Anthropic",
+				"Compile infinite-test-loop.atrace with ContextCC -O3 and report token and cost savings",
+				"Run Causal Bisect on auth-jwt-regression.atrace to isolate the root-cause step and poison block",
+			},
+			"author": map[string]string{
+				"name": "GasYt",
+				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG",
+			},
+			"homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+			"repository": map[string]string{
+				"type": "git",
+				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG.git",
+			},
+		}
 	}
 	pluginRaw, err := marshalPrettyJSON(pluginJSONObj)
 	if err != nil {
@@ -201,6 +236,36 @@ Use the ` + "`chronodag_mcp`" + ` MCP tools whenever investigating multi-step ag
 - Never overwrite a user's ` + "`~/.gemini/config.json`" + `; manage ChronoDAG solely inside its isolated plugin bundle directory.
 `
 
+	if isZH {
+		skillMD = `---
+name: chronodag
+description: 面向 AI 智能体 .atrace 时光胶囊的时空调试、KV-Cache 字节级击穿剖析、ContextCC 上下文编译优化与两阶段因果二分归因技能。
+---
+
+# ChronoDAG 时空调试与上下文编译技能（中文版）
+
+当你需要排查多步 AI Agent 回归故障、诊断 KV Prefix-Cache 前缀缓存击穿、优化大模型上下文 Token 账单，或对比反事实平行宇宙分支时，优先调用 ` + "`chronodag_mcp`" + ` 提供的 8 个原生 MCP 工具，并始终使用清晰、准确的简体中文向用户汇报量化指标。
+
+## 8 大原生 MCP 工具
+
+1. **chronodag_xray**：按字节级分析 ` + "`.atrace`" + ` 胶囊在 ` + "`anthropic`" + `、` + "`openai`" + `、` + "`gemini`" + `、` + "`deepseek`" + `、` + "`vllm`" + ` 五大策略下的 KV-Cache 命中率、击穿偏移、浪费美元与额外 TTFT 延迟。
+2. **chronodag_compile**：运行 ContextCC 编译器（` + "`O0`" + `/` + "`O1`" + `/` + "`O2`" + `/` + "`O3`" + `），执行静态前缀外提、死读取消除、失败重试循环折叠与冷页换出，输出压缩比与省费对比。
+3. **chronodag_bisect**：运行时间二分 O(log N) + Zeller Delta Debugging（` + "`ddmin`" + `）+ CRS 因果责任评分，秒级锁定罪魁祸首步骤与最小毒上下文块。
+4. **chronodag_fork**：从历史任意节点创建反事实平行宇宙分支（支持 ` + "`prompt_edit`" + `、` + "`tool_override`" + `、` + "`model_switch`" + `、` + "`context_compile`" + `）。
+5. **chronodag_diff**：计算任意两个节点或分支之间的 Merkle 工作区文件树行级 Unified Diff。
+6. **chronodag_inspect**：查看 ` + "`.atrace`" + ` 胶囊元信息、分支列表、单步 LLM/MCP 载荷或文件树。
+7. **chronodag_snapshot**：对本地工作区目录拍摄 SHA-256 Merkle 快照，或对比两次快照差异。
+8. **chronodag_demo**：一键生成 3 颗内置工程事故演示胶囊（` + "`auth-jwt-regression`" + `、` + "`kv-cache-avalanche`" + `、` + "`infinite-test-loop`" + `）。
+`
+
+		rulesMD = `# ChronoDAG 智能体诊断规范（中文版）
+
+- 排查 ` + "`.atrace`" + ` 胶囊中的多步 Agent 失败轨迹时，先调用 ` + "`chronodag_bisect`" + ` 锁定罪魁祸首步骤与最小毒上下文块，再提出修复方案。
+- 诊断 API 费用过高或 TTFT 延迟飙升时，先调用 ` + "`chronodag_xray`" + ` 查明字节级击穿原因，再运行 ` + "`chronodag_compile`" + `（` + "`O1`" + `/` + "`O2`" + `/` + "`O3`" + `）量化省费与命中率提升。
+- 始终在独立插件目录内管理 ChronoDAG，绝不手改 ` + "`~/.gemini/config/config.json`" + `。
+`
+	}
+
 	logoSVG := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <rect width="128" height="128" rx="24" fill="#0B0E14"/>
   <path d="M28 64H56M56 64L80 38H100M56 64L80 90H100" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -222,23 +287,41 @@ Installed by `+"`chronodag install antigravity`"+` (v%s).
 - `+"`rules/AGENTS.md`"+` — Diagnostic workflow rules
 - `+"`assets/logo.svg`"+` — Plugin emblem
 
-> Note: This installer never modifies `+"`~/.gemini/config.json`"+`.
+> Note: This installer never modifies `+"`~/.gemini/config/config.json`"+`.
 
 ## Uninstall
 `+"```bash\nchronodag uninstall antigravity\n```\n", PluginVersion, binPath)
 
+	if isZH {
+		readmeMD = fmt.Sprintf(`# ChronoDAG 中文版插件（Google Antigravity）
+
+由 `+"`chronodag install antigravity -lang zh`"+` 安装（v%s）。
+
+## 插件清单
+- `+"`plugin.json`"+` — Antigravity 官方规范插件元数据（简体中文）
+- `+"`mcp_config.json`"+` — 原生 stdio MCP 服务器（`+"`chronodag_mcp`"+` -> `+"`%s mcp-serve`"+`）
+- `+"`skills/chronodag/SKILL.md`"+` — 中文版 8 工具时空调试与上下文编译技能
+- `+"`rules/AGENTS.md`"+` — 中文版智能体诊断规则
+- `+"`assets/logo.svg`"+` — 插件图标
+
+> 说明：本安装器严格隔离在插件目录中，绝不修改 `+"`~/.gemini/config/config.json`"+`。
+
+## 卸载方式
+`+"```bash\nchronodag uninstall antigravity\n```\n", PluginVersion, binPath)
+	}
+
 	return map[string]string{
-		"plugin.json":                             pluginRaw,
-		"mcp_config.json":                         mcpRaw,
+		"plugin.json":                                    pluginRaw,
+		"mcp_config.json":                                mcpRaw,
 		filepath.Join("skills", "chronodag", "SKILL.md"): skillMD,
-		filepath.Join("rules", "AGENTS.md"):       rulesMD,
-		filepath.Join("assets", "logo.svg"):       logoSVG,
-		"README.md":                               readmeMD,
+		filepath.Join("rules", "AGENTS.md"):              rulesMD,
+		filepath.Join("assets", "logo.svg"):              logoSVG,
+		"README.md":                                      readmeMD,
 	}, nil
 }
 
 func installAntigravity(targetDir, binPath string, opts Options) (HostResult, error) {
-	files, err := buildAntigravityFiles(binPath)
+	files, err := buildAntigravityFiles(binPath, opts.Lang)
 	if err != nil {
 		return HostResult{}, err
 	}

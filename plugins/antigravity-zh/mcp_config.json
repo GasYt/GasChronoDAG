@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "chronodag_mcp": {
+      "args": [
+        "mcp-serve"
+      ],
+      "command": "chronodag",
+      "env": {
+        "CHRONODAG_LOG_LEVEL": "error"
+      }
+    }
+  }
+}

@@ -40,6 +40,7 @@ func cmdInstall(args []string, stdout io.Writer) error {
 	printOnly := fs.Bool("print", false, "print host configuration snippet without writing files")
 	binaryPath := fs.String("binary", "", "absolute path to chronodag binary (defaults to current executable)")
 	configDir := fs.String("config-dir", "", "override target configuration directory")
+	lang := fs.String("lang", "en", "plugin bundle language: en | zh")
 	asJSON := fs.Bool("json", false, "output structured JSON report")
 
 	bools := map[string]bool{"dry-run": true, "print": true, "json": true}
@@ -47,12 +48,13 @@ func cmdInstall(args []string, stdout io.Writer) error {
 		return err
 	}
 	if fs.NArg() < 1 {
-		return fmt.Errorf("usage: chronodag install <host|all> [--dry-run] [--print] [--binary <path>] [--config-dir <dir>] [--json]\nsupported hosts: %s, all",
+		return fmt.Errorf("usage: chronodag install <host|all> [--lang en|zh] [--dry-run] [--print] [--binary <path>] [--config-dir <dir>] [--json]\nsupported hosts: %s, all",
 			strings.Join(installer.AllConcreteHosts, ", "))
 	}
 
 	rep, err := installer.Install(installer.Options{
 		Host:       fs.Arg(0),
+		Lang:       *lang,
 		BinaryPath: *binaryPath,
 		ConfigDir:  *configDir,
 		DryRun:     *dryRun,

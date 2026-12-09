@@ -52,10 +52,21 @@ var (
 // Options 控制安装、卸载与配置打印行为。
 type Options struct {
 	Host       string // 目标宿主名称或 "all"
+	Lang       string // 插件语言："en"（默认）或 "zh"（简体中文）
 	BinaryPath string // chronodag 可执行文件绝对路径（为空时自动探测当前可执行文件）
 	ConfigDir  string // 可选覆盖默认配置根目录（便于测试沙箱与自定义路径）
 	DryRun     bool   // 为 true 时仅模拟计算变更计划，不写入或删除任何磁盘文件
 	PrintOnly  bool   // 为 true 时仅输出配置模板与接入片段，不写入磁盘
+}
+
+// NormalizeLang 归一化插件语言标识，默认返回 "en"，支持 "zh" / "zh-cn" / "cn"。
+func NormalizeLang(raw string) string {
+	switch strings.ToLower(strings.TrimSpace(raw)) {
+	case "zh", "zh-cn", "zh_cn", "cn", "chinese":
+		return "zh"
+	default:
+		return "en"
+	}
 }
 
 // FileChange 描述单文件在安装/卸载过程中的执行计划或实际落盘结果。
