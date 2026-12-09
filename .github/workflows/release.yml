@@ -96,7 +96,7 @@ jobs:
           ## ChronoDAG (${TAG}) — Deterministic Time-Travel Hypervisor, KV-Cache Compiler & Universal MCP Plugin
 
           **Live Zero-Backend Studio (WASM, No API Key Required):**
-          https://gaoyitao403-hub.github.io/GasChronoDAG/
+          https://gasyt.github.io/GasChronoDAG/
 
           ### Highlights
           - **Zero-CGO Pure-Go Core (`chronodag`)**: Deterministic `.atrace` (`CDAG\x01`) time-capsules binding LLM streams + MCP JSON-RPC 2.0 + SHA-256 Merkle CoW workspace snapshots (`79.81x` storage compression).

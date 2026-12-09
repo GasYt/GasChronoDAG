@@ -4,8 +4,8 @@
 
 <br/>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/gaoyitao403-hub/GasChronoDAG/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/gaoyitao403-hub/GasChronoDAG/actions/workflows/ci.yml)
-[![Live Studio](https://img.shields.io/badge/在线_Studio-零后端_WASM-22D3EE?style=flat-square&logo=webassembly&logoColor=white)](https://gaoyitao403-hub.github.io/GasChronoDAG/)
+[![CI](https://img.shields.io/github/actions/workflow/status/GasYt/GasChronoDAG/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/GasYt/GasChronoDAG/actions/workflows/ci.yml)
+[![Live Studio](https://img.shields.io/badge/在线_Studio-零后端_WASM-22D3EE?style=flat-square&logo=webassembly&logoColor=white)](https://gasyt.github.io/GasChronoDAG/)
 [![Go Engine](https://img.shields.io/badge/Go-1.26_纯标准库内核-00ADD8?style=flat-square&logo=go&logoColor=white)](./core/go.mod)
 [![JS/TS SDK](https://img.shields.io/badge/JS%2FTS_SDK-%40chronodag%2Fsdk-F59E0B?style=flat-square&logo=typescript&logoColor=white)](./sdk/js/package.json)
 [![Python SDK](https://img.shields.io/badge/Python_SDK-零外部强制依赖-34D399?style=flat-square&logo=python&logoColor=white)](./sdk/python/pyproject.toml)
@@ -98,7 +98,7 @@ chronodag install all --dry-run   # 零写入预览全部 10 大宿主部署方�
 | **Cursor / Windsurf / Cline / Hermes** | `chronodag install cursor\|windsurf\|cline\|hermes` | 通用 MCP JSON / TOML / Proxy 模板（`plugins/universal-mcp/`） |
 | **Universal JS/TS SDK** | [`sdk/js/`](./sdk/js/)（`@chronodag/sdk`，0 依赖） | `ChronoDAGClient`、`createFetchInterceptor()`、`ChronoDAGProxySession`、`ChronoDAGMCPClient`、`ChronoDAGWasm` |
 | **Python SDK** | [`sdk/python/`](./sdk/python/)（`chronodag`，0 依赖） | `ChronoSession`、`@trace`、`DeepSeekAdapter`、`ChronoDAGPlugin`（`install` / `mcp_call`） |
-| **在线 WASM Studio** | [`gaoyitao403-hub.github.io/GasChronoDAG`](https://gaoyitao403-hub.github.io/GasChronoDAG/) | 纯本地 `chronodag.wasm` + 顶部 `Plug & Deploy` 一键部署弹窗 |
+| **在线 WASM Studio** | [`gasyt.github.io/GasChronoDAG`](https://gasyt.github.io/GasChronoDAG/) | 纯本地 `chronodag.wasm` + 顶部 `Plug & Deploy` 一键部署弹窗 |
 
 完整多宿主配置路径、8 大 MCP 工具 Schema 与多语言调用范例请参阅 [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md)。
 

@@ -156,12 +156,12 @@ func buildAntigravityFiles(binPath, lang string) (map[string]string, error) {
 			},
 			"author": map[string]string{
 				"name": "GasYt",
-				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG",
+				"url":  "https://github.com/GasYt/GasChronoDAG",
 			},
-			"homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+			"homepage": "https://gasyt.github.io/GasChronoDAG/",
 			"repository": map[string]string{
 				"type": "git",
-				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG.git",
+				"url":  "https://github.com/GasYt/GasChronoDAG.git",
 			},
 		}
 	} else {
@@ -178,12 +178,12 @@ func buildAntigravityFiles(binPath, lang string) (map[string]string, error) {
 			},
 			"author": map[string]string{
 				"name": "GasYt",
-				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG",
+				"url":  "https://github.com/GasYt/GasChronoDAG",
 			},
-			"homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+			"homepage": "https://gasyt.github.io/GasChronoDAG/",
 			"repository": map[string]string{
 				"type": "git",
-				"url":  "https://github.com/gaoyitao403-hub/GasChronoDAG.git",
+				"url":  "https://github.com/GasYt/GasChronoDAG.git",
 			},
 		}
 	}

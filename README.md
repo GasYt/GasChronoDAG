@@ -4,8 +4,8 @@
 
 <br/>
 
-[![CI](https://img.shields.io/github/actions/workflow/status/gaoyitao403-hub/GasChronoDAG/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/gaoyitao403-hub/GasChronoDAG/actions/workflows/ci.yml)
-[![Live Studio](https://img.shields.io/badge/Live_Studio-Zero--Backend_WASM-22D3EE?style=flat-square&logo=webassembly&logoColor=white)](https://gaoyitao403-hub.github.io/GasChronoDAG/)
+[![CI](https://img.shields.io/github/actions/workflow/status/GasYt/GasChronoDAG/ci.yml?branch=main&label=CI&style=flat-square&logo=githubactions&logoColor=white)](https://github.com/GasYt/GasChronoDAG/actions/workflows/ci.yml)
+[![Live Studio](https://img.shields.io/badge/Live_Studio-Zero--Backend_WASM-22D3EE?style=flat-square&logo=webassembly&logoColor=white)](https://gasyt.github.io/GasChronoDAG/)
 [![Go Engine](https://img.shields.io/badge/Go-1.26_Pure_Stdlib-00ADD8?style=flat-square&logo=go&logoColor=white)](./core/go.mod)
 [![JS/TS SDK](https://img.shields.io/badge/JS%2FTS_SDK-%40chronodag%2Fsdk-F59E0B?style=flat-square&logo=typescript&logoColor=white)](./sdk/js/package.json)
 [![Python SDK](https://img.shields.io/badge/Python_SDK-Zero_Dependencies-34D399?style=flat-square&logo=python&logoColor=white)](./sdk/python/pyproject.toml)
@@ -98,7 +98,7 @@ chronodag install all --dry-run   # Preview all 10 supported hosts without writi
 | **Cursor / Windsurf / Cline / Hermes** | `chronodag install cursor\|windsurf\|cline\|hermes` | Turnkey MCP JSON/TOML + proxy templates (`plugins/universal-mcp/`) |
 | **Universal JS/TS SDK** | [`sdk/js/`](./sdk/js/) (`@chronodag/sdk`, 0 deps) | `ChronoDAGClient`, `createFetchInterceptor()`, `ChronoDAGProxySession`, `ChronoDAGMCPClient`, `ChronoDAGWasm` |
 | **Python SDK** | [`sdk/python/`](./sdk/python/) (`chronodag`, 0 deps) | `ChronoSession`, `@trace`, `DeepSeekAdapter`, `ChronoDAGPlugin` (`install` / `mcp_call`) |
-| **Live Browser Studio** | [`gaoyitao403-hub.github.io/GasChronoDAG`](https://gaoyitao403-hub.github.io/GasChronoDAG/) | 100% offline `chronodag.wasm` + interactive `Plug & Deploy` modal |
+| **Live Browser Studio** | [`gasyt.github.io/GasChronoDAG`](https://gasyt.github.io/GasChronoDAG/) | 100% offline `chronodag.wasm` + interactive `Plug & Deploy` modal |
 
 See [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md) for full host config paths, all 8 MCP tool schemas, and JS/TS/Python recipes.
 

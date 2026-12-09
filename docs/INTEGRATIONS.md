@@ -1,7 +1,7 @@
 # ChronoDAG Universal Plugin, MCP & Multi-SDK Integration Guide
 
-**Repository**: [`https://github.com/gaoyitao403-hub/GasChronoDAG`](https://github.com/gaoyitao403-hub/GasChronoDAG)  
-**Live Zero-Backend Studio**: [`https://gaoyitao403-hub.github.io/GasChronoDAG/`](https://gaoyitao403-hub.github.io/GasChronoDAG/)
+**Repository**: [`https://github.com/GasYt/GasChronoDAG`](https://github.com/GasYt/GasChronoDAG)  
+**Live Zero-Backend Studio**: [`https://gasyt.github.io/GasChronoDAG/`](https://gasyt.github.io/GasChronoDAG/)
 
 ChronoDAG v0.2.0 ships as a **universal, drop-in debugging & KV-Cache optimization layer** for every major autonomous coding IDE, CLI agent, MCP host, and JS/TS or Python agent runtime.
 

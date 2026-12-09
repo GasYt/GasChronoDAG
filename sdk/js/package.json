@@ -32,10 +32,10 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/gaoyitao403-hub/GasChronoDAG.git",
+    "url": "https://github.com/GasYt/GasChronoDAG.git",
     "directory": "sdk/js"
   },
-  "homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+  "homepage": "https://gasyt.github.io/GasChronoDAG/",
   "engines": {
     "node": ">=18.0.0"
   },

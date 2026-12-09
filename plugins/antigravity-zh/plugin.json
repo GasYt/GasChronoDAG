@@ -1,16 +1,16 @@
 {
   "author": {
     "name": "GasYt",
-    "url": "https://github.com/gaoyitao403-hub/GasChronoDAG"
+    "url": "https://github.com/GasYt/GasChronoDAG"
   },
   "description": "面向 AI 智能体的确定性时空调试器、平行宇宙分叉引擎、KV-Cache X 光机（支持 Anthropic/OpenAI/Gemini/DeepSeek/vLLM）、ContextCC 上下文编译器与 O(log N) 因果二分归因工具。",
   "displayName": "ChronoDAG 中文版",
-  "homepage": "https://gaoyitao403-hub.github.io/GasChronoDAG/",
+  "homepage": "https://gasyt.github.io/GasChronoDAG/",
   "logo": "assets/logo.svg",
   "name": "chronodag",
   "repository": {
     "type": "git",
-    "url": "https://github.com/gaoyitao403-hub/GasChronoDAG.git"
+    "url": "https://github.com/GasYt/GasChronoDAG.git"
   },
   "suggestedPrompts": [
     "用 ChronoDAG 分析 kv-cache-avalanche.atrace 在 DeepSeek 与 Anthropic 下的缓存击穿原因",
